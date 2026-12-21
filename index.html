@@ -4,19 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Amir Imani — Mechanical Engineer, 3D CAD Designer and Technical Freelancer.">
-<title>Amir Imani | Engineering & Design</title>
+<title>Amir Imani | Engineering Portfolio</title>
+<meta name="description" content="Mechanical engineering, CAD design, robotics and renewable energy portfolio.">
 
 <style>
 :root {
-    --cream: #F4EFE6;
-    --cream-dark: #EAE1D4;
-    --plum: #512D40;
-    --plum-light: #765365;
-    --espresso: #30272A;
-    --muted: #827477;
-    --line: #D9CCBD;
-    --white: #FFFCF7;
+    --purple: #5525A8;
+    --purple-light: #8052CF;
+    --yellow: #FDB927;
+    --black: #17151D;
+    --dark: #24212B;
+    --white: #F7F5F0;
+    --gray: #AAA5B2;
 }
 
 * {
@@ -30,10 +29,9 @@ html {
 }
 
 body {
-    background: var(--cream);
-    color: var(--espresso);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 a {
@@ -42,342 +40,340 @@ a {
 }
 
 .container {
-    width: min(1120px, 88%);
+    width: min(1250px, 90%);
     margin: auto;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
-nav {
-    padding: 25px 0;
-    border-bottom: 1px solid var(--line);
+header {
+    border-bottom: 1px solid #393440;
 }
 
-.nav-inner {
+.nav {
+    min-height: 78px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
 
 .logo {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    letter-spacing: 1px;
-    color: var(--plum);
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--yellow);
 }
 
 .nav-links {
     display: flex;
-    gap: 32px;
+    gap: 30px;
     list-style: none;
 }
 
 .nav-links a {
-    font-size: 12px;
-    letter-spacing: 1.5px;
+    font-size: 11px;
+    font-weight: 800;
     text-transform: uppercase;
-    color: var(--muted);
-    transition: .3s;
+    letter-spacing: 1.5px;
+    color: var(--gray);
 }
 
 .nav-links a:hover {
-    color: var(--plum);
+    color: var(--yellow);
 }
 
-/* HERO */
+/* INTRO */
 
-.hero {
-    padding: 125px 0 115px;
-    border-bottom: 1px solid var(--line);
+.intro {
+    padding: 55px 0 45px;
 }
 
-.eyebrow {
-    color: var(--plum-light);
+.kicker {
+    color: var(--yellow);
     font-size: 11px;
-    letter-spacing: 4px;
+    font-weight: 900;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 27px;
+    margin-bottom: 18px;
 }
 
-.hero h1 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    font-size: clamp(48px, 7vw, 88px);
-    line-height: 1.08;
-    max-width: 850px;
-    color: var(--plum);
-}
-
-.hero h1 span {
-    font-style: italic;
-    color: var(--espresso);
-}
-
-.hero-description {
-    max-width: 540px;
-    color: var(--muted);
-    margin-top: 28px;
-    font-size: 15px;
-}
-
-.hero-bottom {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.button {
-    display: inline-block;
-    padding: 14px 28px;
-    background: var(--plum);
-    color: var(--cream);
-    font-size: 11px;
-    letter-spacing: 1.5px;
+.intro h1 {
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: .92;
+    letter-spacing: -6px;
+    font-weight: 950;
     text-transform: uppercase;
-    transition: .3s;
 }
 
-.button:hover {
-    background: var(--espresso);
-    transform: translateY(-2px);
+.intro h1 span {
+    color: var(--yellow);
 }
 
-.text-link {
-    color: var(--plum);
-    font-size: 13px;
-    border-bottom: 1px solid var(--plum);
-    padding-bottom: 3px;
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 95px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.section-heading {
+.intro-bottom {
     display: flex;
     justify-content: space-between;
     align-items: end;
-    margin-bottom: 45px;
+    gap: 30px;
+    margin-top: 28px;
 }
 
-.section-label {
-    color: var(--plum-light);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-.section-title {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    font-size: 43px;
-    color: var(--plum);
-}
-
-.section-number {
-    font-family: Georgia, serif;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-/* SERVICES */
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.service-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    padding: 32px 27px;
-    min-height: 190px;
-    transition: .3s;
-}
-
-.service-card:hover {
-    border-color: var(--plum-light);
-    transform: translateY(-4px);
-}
-
-.card-number {
-    color: var(--plum-light);
-    font-family: Georgia, serif;
+.intro-bottom p {
+    color: var(--gray);
+    max-width: 490px;
     font-size: 14px;
+    line-height: 1.8;
 }
 
-.service-card h3 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    font-size: 23px;
-    color: var(--plum);
-    margin: 22px 0 10px;
-}
-
-.service-card p {
-    font-size: 13px;
-    color: var(--muted);
+.availability {
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
 }
 
 /* PROJECTS */
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
+.projects {
+    padding: 25px 0 85px;
 }
 
-.project-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    transition: .3s;
-}
-
-.project-card:hover {
-    transform: translateY(-4px);
-}
-
-.project-image {
-    height: 235px;
-    background: var(--cream-dark);
+.section-top {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    color: var(--plum-light);
-    font-family: Georgia, serif;
-    font-size: 19px;
-    font-style: italic;
+    margin-bottom: 22px;
+    border-top: 1px solid #393440;
+    padding-top: 20px;
 }
 
-.project-info {
-    padding: 26px;
-}
-
-.project-category {
-    color: var(--plum-light);
-    font-size: 10px;
+.section-top h2 {
+    font-size: 13px;
+    font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-.project-info h3 {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    font-weight: normal;
-    color: var(--plum);
-    margin: 10px 0;
+.section-top span {
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 800;
 }
 
-.project-info p {
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project {
+    background: var(--dark);
+    border: 1px solid #393440;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.project:hover {
+    border-color: var(--yellow);
+    transform: translateY(-4px);
+}
+
+.project-visual {
+    height: 290px;
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-visual.yellow {
+    background: var(--yellow);
+}
+
+.project-visual.black {
+    background: #302B39;
+}
+
+.project-visual.purple {
+    background: #422078;
+}
+
+.visual-mark {
+    font-size: clamp(55px, 8vw, 105px);
+    font-weight: 950;
+    letter-spacing: -7px;
+    color: white;
+    opacity: .9;
+    text-transform: uppercase;
+}
+
+.yellow .visual-mark {
+    color: var(--black);
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 17px;
+    left: 20px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+}
+
+.yellow .visual-caption {
+    color: var(--black);
+}
+
+.project-content {
+    padding: 23px;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.project h3 {
+    font-size: clamp(22px, 3vw, 31px);
+    font-weight: 950;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin: 13px 0 9px;
+}
+
+.project p {
+    color: var(--gray);
     font-size: 13px;
-    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
 }
 
 /* ABOUT */
 
+.about {
+    background: var(--purple);
+    padding: 65px 0;
+}
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 70px;
+    gap: 50px;
+    align-items: start;
 }
 
-.about-text {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    line-height: 1.6;
-    color: var(--plum);
+.about h2 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: .95;
+    font-weight: 950;
+    letter-spacing: -3px;
+    text-transform: uppercase;
 }
 
-.about-details p {
-    color: var(--muted);
+.about h2 span {
+    color: var(--yellow);
+}
+
+.about p {
     font-size: 14px;
-    margin-bottom: 20px;
+    line-height: 1.9;
+    color: #E5D9F4;
 }
 
 .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 25px;
+    gap: 9px;
+    margin-top: 20px;
 }
 
 .skill {
-    border: 1px solid var(--line);
-    padding: 8px 13px;
-    font-size: 11px;
-    color: var(--plum);
-    background: var(--white);
+    background: var(--black);
+    color: var(--white);
+    padding: 9px 13px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
 }
 
 /* CONTACT */
 
-.contact-section {
-    background: var(--plum);
-    color: var(--cream);
-    text-align: center;
-    padding: 100px 20px;
+.contact {
+    padding: 65px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
 }
 
-.contact-section .section-label {
-    color: #D8C5CF;
+.contact h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -3px;
+    text-transform: uppercase;
 }
 
-.contact-section h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(38px, 6vw, 65px);
-    font-weight: normal;
-    margin: 15px 0 20px;
-}
-
-.contact-section p {
-    color: #D8C5CF;
-    font-size: 14px;
-    margin-bottom: 35px;
+.contact h2 span {
+    color: var(--yellow);
 }
 
 .contact-button {
     display: inline-block;
-    background: var(--cream);
-    color: var(--plum);
-    padding: 14px 30px;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 17px 25px;
     font-size: 11px;
-    letter-spacing: 1.5px;
+    font-weight: 950;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    transition: .3s;
+    transition: .2s;
 }
 
 .contact-button:hover {
     background: white;
-    transform: translateY(-2px);
 }
 
 /* FOOTER */
 
 footer {
-    padding: 25px 0;
-    background: var(--plum);
-    color: #D8C5CF;
-    border-top: 1px solid #765365;
-    font-size: 11px;
+    border-top: 1px solid #393440;
+    padding: 22px 0;
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .footer-inner {
     display: flex;
     justify-content: space-between;
+    gap: 15px;
 }
 
 /* MOBILE */
 
-@media (max-width: 750px) {
+@media (max-width: 700px) {
+    .nav {
+        min-height: 68px;
+    }
+
     .nav-links {
-        gap: 12px;
+        gap: 13px;
     }
 
     .nav-links a {
@@ -386,45 +382,43 @@ footer {
     }
 
     .logo {
-        font-size: 19px;
+        font-size: 17px;
     }
 
-    .hero {
-        padding: 85px 0;
+    .intro {
+        padding: 45px 0 35px;
     }
 
-    .hero-bottom {
-        flex-wrap: wrap;
+    .intro h1 {
+        letter-spacing: -3px;
     }
 
-    .services-grid {
+    .intro-bottom {
+        align-items: start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .project-grid {
         grid-template-columns: 1fr;
     }
 
-    .projects-grid {
-        grid-template-columns: 1fr;
+    .project-visual {
+        height: 230px;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 25px;
     }
 
-    .section-heading {
+    .contact {
         align-items: start;
-    }
-
-    .section-title {
-        font-size: 35px;
-    }
-
-    section {
-        padding: 70px 0;
+        flex-direction: column;
     }
 
     .footer-inner {
         flex-direction: column;
-        gap: 8px;
     }
 }
 </style>
@@ -432,212 +426,180 @@ footer {
 
 <body>
 
-<nav>
-    <div class="container nav-inner">
-        <a href="#" class="logo">AMIR IMANI.</a>
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">AMIR<span>.</span> IMANI</a>
 
         <ul class="nav-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#projects">Work</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </div>
-</nav>
-
-<header class="hero">
-    <div class="container">
-        <p class="eyebrow">Mechanical Engineer · Designer · Freelancer</p>
-
-        <h1>
-            Engineering<br>
-            with <span>purpose.</span>
-        </h1>
-
-        <p class="hero-description">
-            I combine engineering knowledge, technical design
-            and digital creativity to turn ideas into practical solutions.
-        </p>
-
-        <div class="hero-bottom">
-            <a href="#projects" class="button">Explore My Work</a>
-            <a href="#contact" class="text-link">Get in touch ↗</a>
-        </div>
-    </div>
 </header>
 
-<section id="services">
-    <div class="container">
-        <div class="section-heading">
-            <div>
-                <p class="section-label">What I Do</p>
-                <h2 class="section-title">My Services</h2>
-            </div>
-            <span class="section-number">01 / 04</span>
-        </div>
+<main>
 
-        <div class="services-grid">
+    <section class="intro">
+        <div class="container">
+            <p class="kicker">Mechanical Engineer / CAD Designer / Creator</p>
 
-            <div class="service-card">
-                <span class="card-number">01</span>
-                <h3>3D CAD Design</h3>
-                <p>Professional 3D modeling, mechanical parts, assemblies and technical drawings using SolidWorks.</p>
-            </div>
+            <h1>
+                DESIGN.<br>
+                BUILD.<br>
+                <span>ENGINEER.</span>
+            </h1>
 
-            <div class="service-card">
-                <span class="card-number">02</span>
-                <h3>Engineering</h3>
-                <p>Technical problem solving, engineering research and simulation support using engineering tools.</p>
-            </div>
-
-            <div class="service-card">
-                <span class="card-number">03</span>
-                <h3>Technical Support</h3>
-                <p>Technical documentation, data entry, online research and structured digital assistance.</p>
-            </div>
-
-            <div class="service-card">
-                <span class="card-number">04</span>
-                <h3>Renewable Energy</h3>
-                <p>Engineering interests and technical knowledge in solar energy and wind turbine systems.</p>
-            </div>
-
-            <div class="service-card">
-                <span class="card-number">05</span>
-                <h3>Digital Content</h3>
-                <p>AI-assisted content creation, research and digital media support.</p>
-            </div>
-
-            <div class="service-card">
-                <span class="card-number">06</span>
-                <h3>Virtual Assistance</h3>
-                <p>Online tasks, document preparation, data organization and administrative support.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section id="projects">
-    <div class="container">
-        <div class="section-heading">
-            <div>
-                <p class="section-label">Selected Work</p>
-                <h2 class="section-title">Projects & Portfolio</h2>
-            </div>
-            <span class="section-number">02 / 04</span>
-        </div>
-
-        <div class="projects-grid">
-
-            <article class="project-card">
-                <div class="project-image">Project Image</div>
-                <div class="project-info">
-                    <span class="project-category">Mechanical Design</span>
-                    <h3>3D CAD Modeling</h3>
-                    <p>Mechanical components, assemblies and detailed 3D designs developed using SolidWorks.</p>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">Project Image</div>
-                <div class="project-info">
-                    <span class="project-category">Renewable Energy</span>
-                    <h3>Vertical Axis Wind Turbine</h3>
-                    <p>Design and aerodynamic simulation of a Savonius wind turbine using ANSYS Fluent.</p>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">Project Image</div>
-                <div class="project-info">
-                    <span class="project-category">Robotics</span>
-                    <h3>Arduino Robotic Arm</h3>
-                    <p>A practical robotics project involving servo motors, mechanical design and Arduino control.</p>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">Project Image</div>
-                <div class="project-info">
-                    <span class="project-category">Engineering & Analysis</span>
-                    <h3>Engineering Projects</h3>
-                    <p>Selected technical projects focused on mechanical systems, design and engineering solutions.</p>
-                </div>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<section id="about">
-    <div class="container">
-        <div class="section-heading">
-            <div>
-                <p class="section-label">A Little About Me</p>
-                <h2 class="section-title">About Me</h2>
-            </div>
-            <span class="section-number">03 / 04</span>
-        </div>
-
-        <div class="about-grid">
-
-            <div class="about-text">
-                A mechanical engineer with a passion for design, technology and creating meaningful solutions.
-            </div>
-
-            <div class="about-details">
+            <div class="intro-bottom">
                 <p>
-                    I hold a Master's degree in Mechanical Engineering
-                    and have experience in 3D design, technical projects,
-                    robotics education and digital tools.
+                    A collection of engineering, mechanical design,
+                    robotics and renewable energy projects.
+                    Turning technical ideas into real-world solutions.
                 </p>
 
-                <p>
-                    I enjoy combining analytical thinking with creativity
-                    to deliver clear, practical and well-organized work.
-                </p>
+                <span class="availability">BASED IN YEREVAN · AVAILABLE WORLDWIDE</span>
+            </div>
+        </div>
+    </section>
 
-                <p><strong>Technical Skills</strong></p>
+    <section class="projects" id="projects">
+        <div class="container">
+
+            <div class="section-top">
+                <h2>Selected Projects</h2>
+                <span>01 — 04</span>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project">
+                    <div class="project-visual purple">
+                        <span class="visual-mark">CAD</span>
+                        <span class="visual-caption">01 / SolidWorks</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span>Mechanical Design</span>
+                            <span>3D / CAD</span>
+                        </div>
+                        <h3>Mechanical 3D Design</h3>
+                        <p>
+                            3D modeling, mechanical components,
+                            assemblies and technical drawings
+                            developed in SolidWorks.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="project-visual yellow">
+                        <span class="visual-mark">WIND</span>
+                        <span class="visual-caption">02 / ANSYS Fluent</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span>Renewable Energy</span>
+                            <span>CFD</span>
+                        </div>
+                        <h3>Savonius Wind Turbine</h3>
+                        <p>
+                            Vertical axis wind turbine design
+                            and aerodynamic simulation using
+                            ANSYS Fluent.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="project-visual black">
+                        <span class="visual-mark">ROBOT</span>
+                        <span class="visual-caption">03 / Arduino</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span>Robotics</span>
+                            <span>Mechatronics</span>
+                        </div>
+                        <h3>Arduino Robotic Arm</h3>
+                        <p>
+                            A practical robotic arm project
+                            combining mechanical structure,
+                            servo motors and Arduino control.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="project-visual purple">
+                        <span class="visual-mark">ML / EV</span>
+                        <span class="visual-caption">04 / Research</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span>Engineering Research</span>
+                            <span>MATLAB</span>
+                        </div>
+                        <h3>EV Battery Thermal Management</h3>
+                        <p>
+                            Exploring battery cooling and thermal
+                            management through engineering
+                            simulation and control methods.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container about-grid">
+
+            <h2>
+                BUILT ON<br>
+                <span>ENGINEERING.</span>
+            </h2>
+
+            <div>
+                <p>
+                    I am a Mechanical Engineer with a Master's degree,
+                    interested in mechanical design, robotics,
+                    renewable energy and engineering technology.
+                    I also work with digital tools and technical
+                    documentation.
+                </p>
 
                 <div class="skills">
                     <span class="skill">SolidWorks</span>
                     <span class="skill">ANSYS</span>
                     <span class="skill">MATLAB</span>
-                    <span class="skill">3D Modeling</span>
-                    <span class="skill">Technical Drawing</span>
-                    <span class="skill">Microsoft Office</span>
-                    <span class="skill">AI Tools</span>
-                    <span class="skill">Research</span>
-                </div>
-
-                <p style="margin-top:30px;"><strong>Languages</strong></p>
-
-                <div class="skills">
-                    <span class="skill">Persian — Native</span>
-                    <span class="skill">English — B2</span>
-                    <span class="skill">German — B2</span>
+                    <span class="skill">3D CAD</span>
+                    <span class="skill">Robotics</span>
+                    <span class="skill">Renewable Energy</span>
+                    <span class="skill">English B2</span>
+                    <span class="skill">German B2</span>
                 </div>
             </div>
 
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="contact-section" id="contact">
-    <p class="section-label">04 / 04 — Contact</p>
-    <h2>Let's work together.</h2>
-    <p>Have a project or an idea? I'd be happy to hear from you.</p>
+    <section class="contact" id="contact">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:25px; flex-wrap:wrap;">
+            <h2>HAVE A PROJECT?<br><span>LET'S BUILD IT.</span></h2>
 
-    <a href="mailto:YOUR_EMAIL@example.com" class="contact-button">
-        Get in touch ↗
-    </a>
-</section>
+            <a class="contact-button" href="mailto:YOUR_EMAIL@example.com">
+                Contact Me ↗
+            </a>
+        </div>
+    </section>
+
+</main>
 
 <footer>
     <div class="container footer-inner">
         <span>© 2026 AMIR IMANI</span>
-        <span>ENGINEERING · DESIGN · CREATIVITY</span>
+        <span>ENGINEERING · DESIGN · TECHNOLOGY</span>
     </div>
 </footer>
 
