@@ -508,10 +508,113 @@ body.rtl .hero h1 { letter-spacing: 0; }
 
   .logo { font-size: 18px; }
 }
+
+/* Subtle X-ray gear: fixed behind the entire portfolio */
+.xray-gear {
+  position: fixed;
+  z-index: 0;
+  top: 12vh;
+  right: -13vw;
+  width: min(76vw, 900px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+  opacity: .075;
+  color: #f6eaff;
+  filter: drop-shadow(0 0 16px rgba(253,185,39,.10));
+  will-change: transform;
+  overflow: visible;
+}
+.xray-gear svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: xrayBreath 19s ease-in-out infinite alternate;
+}
+.xray-gear .gear-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+.xray-gear .gear-gold {
+  stroke: var(--gold);
+  stroke-width: 1;
+}
+.xray-gear .gear-faint {
+  opacity: .48;
+  stroke-width: .8;
+}
+.xray-gear .gear-hatch {
+  opacity: .30;
+  stroke-width: .65;
+}
+main, footer {
+  position: relative;
+  z-index: 1;
+}
+@keyframes xrayBreath {
+  from { transform: translateY(-9px) scale(.995); }
+  to   { transform: translateY(10px) scale(1.008); }
+}
+@media (max-width: 800px) {
+  .xray-gear {
+    width: 112vw;
+    top: 24vh;
+    right: -48vw;
+    opacity: .052;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xray-gear svg { animation: none; }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- Decorative X-ray gear background -->
+<div class="xray-gear" id="xrayGear" aria-hidden="true">
+  <svg viewBox="0 0 800 800" role="presentation">
+    <defs>
+      <radialGradient id="xrayGlow">
+        <stop offset="0" stop-color="#FDB927" stop-opacity=".12"/>
+        <stop offset=".58" stop-color="#c9b5e6" stop-opacity=".035"/>
+        <stop offset="1" stop-color="#3B1764" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="gearClip">
+        <circle cx="400" cy="400" r="350"/>
+      </clipPath>
+    </defs>
+    <circle cx="400" cy="400" r="360" fill="url(#xrayGlow)"/>
+    <g id="gearRotor">
+      <!-- Outer toothed silhouette, generated as a fine technical outline -->
+      <path id="gearOutline" class="gear-line gear-gold"/>
+      <!-- Layered rings and inner machining details -->
+      <circle class="gear-line" cx="400" cy="400" r="292"/>
+      <circle class="gear-line gear-faint" cx="400" cy="400" r="276"/>
+      <circle class="gear-line gear-gold" cx="400" cy="400" r="247"/>
+      <circle class="gear-line gear-faint" cx="400" cy="400" r="229"/>
+      <circle class="gear-line" cx="400" cy="400" r="132"/>
+      <circle class="gear-line gear-gold" cx="400" cy="400" r="108"/>
+      <circle class="gear-line gear-faint" cx="400" cy="400" r="83"/>
+      <circle class="gear-line" cx="400" cy="400" r="48"/>
+      <circle class="gear-line gear-faint" cx="400" cy="400" r="24"/>
+      <!-- Internal spokes -->
+      <g id="gearSpokes" class="gear-line"></g>
+      <!-- Fine radial X-ray construction lines -->
+      <g id="gearHatches" class="gear-line gear-hatch"></g>
+      <!-- Bearing and mounting holes -->
+      <g id="gearHoles" class="gear-line gear-gold"></g>
+      <!-- Central shaft cross-section -->
+      <path class="gear-line gear-gold" d="M365 400h70M400 365v70"/>
+      <path class="gear-line gear-faint" d="M378 378l44 44m0-44l-44 44"/>
+    </g>
+  </svg>
+</div>
+
 
 <header>
   <div class="container nav">
@@ -926,6 +1029,95 @@ lightbox.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeLightbox();
 });
+
+// X-ray gear: slow rotation and gentle vertical parallax tied to page scroll.
+(function initXrayGear() {
+  const gear = document.getElementById("xrayGear");
+  const rotor = document.getElementById("gearRotor");
+  const outline = document.getElementById("gearOutline");
+  const spokes = document.getElementById("gearSpokes");
+  const hatches = document.getElementById("gearHatches");
+  const holes = document.getElementById("gearHoles");
+  if (!gear || !rotor || !outline || !spokes || !hatches || !holes) return;
+
+  const ns = "http://www.w3.org/2000/svg";
+  const cx = 400, cy = 400;
+
+  // Sixteen broad, softly outlined teeth give the gear a mechanical silhouette.
+  const points = [];
+  const teeth = 16;
+  const radii = [316, 316, 350, 350];
+  for (let i = 0; i < teeth * 4; i++) {
+    const angle = (i / (teeth * 4)) * Math.PI * 2 - Math.PI / 2;
+    const radius = radii[i % 4];
+    points.push(`${(cx + Math.cos(angle) * radius).toFixed(2)},${(cy + Math.sin(angle) * radius).toFixed(2)}`);
+  }
+  outline.setAttribute("d", "M" + points.join(" L") + " Z");
+
+  // Twelve internal structural spokes, each with a fine parallel trace.
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const x1 = cx + Math.cos(a) * 132, y1 = cy + Math.sin(a) * 132;
+    const x2 = cx + Math.cos(a) * 229, y2 = cy + Math.sin(a) * 229;
+    const line = document.createElementNS(ns, "path");
+    line.setAttribute("d", `M${x1} ${y1} L${x2} ${y2}`);
+    line.setAttribute("class", "gear-line");
+    spokes.appendChild(line);
+
+    const offset = document.createElementNS(ns, "path");
+    const a2 = a + .035;
+    offset.setAttribute("d", `M${cx + Math.cos(a2)*145} ${cy + Math.sin(a2)*145} L${cx + Math.cos(a2)*215} ${cy + Math.sin(a2)*215}`);
+    offset.setAttribute("class", "gear-line gear-faint");
+    spokes.appendChild(offset);
+  }
+
+  // Small radial marks suggest a radiographic / engineering scan.
+  for (let i = 0; i < 96; i++) {
+    const a = (i / 96) * Math.PI * 2;
+    const r1 = i % 4 === 0 ? 255 : 263;
+    const r2 = 271;
+    const mark = document.createElementNS(ns, "path");
+    mark.setAttribute("d", `M${cx + Math.cos(a)*r1} ${cy + Math.sin(a)*r1} L${cx + Math.cos(a)*r2} ${cy + Math.sin(a)*r2}`);
+    mark.setAttribute("class", "gear-line gear-hatch");
+    hatches.appendChild(mark);
+  }
+
+  // Eight subtle mounting / bearing holes.
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const hole = document.createElementNS(ns, "circle");
+    hole.setAttribute("cx", cx + Math.cos(a) * 188);
+    hole.setAttribute("cy", cy + Math.sin(a) * 188);
+    hole.setAttribute("r", "8");
+    hole.setAttribute("class", "gear-line gear-gold");
+    holes.appendChild(hole);
+    const inner = document.createElementNS(ns, "circle");
+    inner.setAttribute("cx", cx + Math.cos(a) * 188);
+    inner.setAttribute("cy", cy + Math.sin(a) * 188);
+    inner.setAttribute("r", "3");
+    inner.setAttribute("class", "gear-line gear-faint");
+    holes.appendChild(inner);
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let ticking = false;
+  function updateFromScroll() {
+    const y = window.scrollY || 0;
+    // Very restrained motion: the gear drifts down and rotates slowly as the page scrolls.
+    gear.style.transform = `translate3d(0, ${Math.min(y * 0.105, 150)}px, 0)`;
+    rotor.setAttribute("transform", `rotate(${(y * 0.022).toFixed(2)} 400 400)`);
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateFromScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateFromScroll();
+})();
+
 </script>
 
 </body>
