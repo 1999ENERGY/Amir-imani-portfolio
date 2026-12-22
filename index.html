@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -111,8 +110,8 @@ header {
 .hero {
   padding: 105px 0 90px;
   background:
-    radial-gradient(circle at 80% 20%, rgba(120,75,175,.35), transparent 38%),
-    var(--purple);
+    radial-gradient(circle at 80% 20%, rgba(120,75,175,.28), transparent 38%),
+    linear-gradient(rgba(59,23,100,.72), rgba(59,23,100,.72));
 }
 
 .hero-content {
@@ -513,13 +512,13 @@ body.rtl .hero h1 { letter-spacing: 0; }
 .xray-gear {
   position: fixed;
   z-index: 0;
-  top: 12vh;
-  right: -13vw;
-  width: min(76vw, 900px);
+  top: 8vh;
+  right: -7vw;
+  width: min(82vw, 980px);
   aspect-ratio: 1;
   pointer-events: none;
   user-select: none;
-  opacity: .075;
+  opacity: .085;
   color: #f6eaff;
   filter: drop-shadow(0 0 16px rgba(253,185,39,.10));
   will-change: transform;
@@ -560,14 +559,37 @@ main, footer {
 }
 @media (max-width: 800px) {
   .xray-gear {
-    width: 112vw;
-    top: 24vh;
-    right: -48vw;
-    opacity: .052;
+    width: 118vw;
+    top: 18vh;
+    right: -38vw;
+    opacity: .065;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .xray-gear svg { animation: none; }
+}
+
+/* Public total-views counter */
+.visitor-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.visitor-counter .counter-label { color: var(--gold); }
+#visitor-count { display: inline-flex; align-items: center; min-height: 24px; }
+#visitor-count div {
+  border: 1px solid rgba(253,185,39,.45) !important;
+  border-radius: 20px !important;
+  background: rgba(255,255,255,.07) !important;
+  color: var(--cream) !important;
+  padding: 2px 10px !important;
+  font: inherit !important;
 }
 
 </style>
@@ -848,6 +870,10 @@ main, footer {
   <div class="container">
     © 2026 <span>Amir Imani</span> ·
     <span data-i18n="footerText">Mechanical Engineer | Renewable Energy</span>
+    <div class="visitor-counter">
+      <span class="counter-label" data-i18n="visitorLabel">Total site views</span>
+      <span id="visitor-count" aria-live="polite">Loading…</span>
+    </div>
   </div>
 </footer>
 
@@ -895,7 +921,8 @@ const translations = {
     contactEyebrow: "Let's connect",
     contactTitle: "Contact",
     contactDescription: "Interested in working together or discussing an engineering project? Feel free to get in touch.",
-    footerText: "Mechanical Engineer | Renewable Energy"
+    footerText: "Mechanical Engineer | Renewable Energy",
+    visitorLabel: "Total site views"
   },
 
   de: {
@@ -935,7 +962,8 @@ const translations = {
     contactEyebrow: "Kontakt aufnehmen",
     contactTitle: "Kontakt",
     contactDescription: "Haben Sie Interesse an einer Zusammenarbeit oder möchten Sie ein technisches Projekt besprechen? Ich freue mich auf Ihre Nachricht.",
-    footerText: "Maschinenbauingenieur | Erneuerbare Energien"
+    footerText: "Maschinenbauingenieur | Erneuerbare Energien",
+    visitorLabel: "Website-Aufrufe insgesamt"
   },
 
   fa: {
@@ -975,7 +1003,8 @@ const translations = {
     contactEyebrow: "در ارتباط باشیم",
     contactTitle: "ارتباط با من",
     contactDescription: "اگر به همکاری یا گفت‌وگو درباره یک پروژه مهندسی علاقه‌مند هستید، خوشحال می‌شوم با من در ارتباط باشید.",
-    footerText: "مهندس مکانیک | انرژی‌های تجدیدپذیر"
+    footerText: "مهندس مکانیک | انرژی‌های تجدیدپذیر",
+    visitorLabel: "مجموع بازدیدهای سایت"
   }
 };
 
@@ -1029,6 +1058,39 @@ lightbox.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeLightbox();
 });
+
+// GoatCounter analytics + public total page-view counter.
+// Replace YOURCODE with the site code created at goatcounter.com.
+(function initVisitorCounter() {
+  const endpoint = "https://YOURCODE.goatcounter.com/count";
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.dataset.goatcounter = endpoint;
+  document.head.appendChild(script);
+
+  // The visitor-count display requires “Allow adding visitor counts on your website”
+  // to be enabled in the GoatCounter site settings.
+  let attempts = 0;
+  const waitForGoatCounter = window.setInterval(() => {
+    attempts += 1;
+    if (window.goatcounter && window.goatcounter.visit_count) {
+      window.clearInterval(waitForGoatCounter);
+      const target = document.getElementById("visitor-count");
+      if (target) target.textContent = "";
+      window.goatcounter.visit_count({
+        append: "#visitor-count",
+        path: "TOTAL",
+        style: "div { border: 0; background: transparent; color: inherit; padding: 0; font: inherit; }",
+        no_branding: true
+      });
+    } else if (attempts > 80) {
+      window.clearInterval(waitForGoatCounter);
+      const target = document.getElementById("visitor-count");
+      if (target) target.textContent = "—";
+    }
+  }, 150);
+})();
 
 // X-ray gear: slow rotation and gentle vertical parallax tied to page scroll.
 (function initXrayGear() {
