@@ -4,21 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Amir Imani - Mechanical Engineer focused on Solar Energy and SolidWorks Design.">
 <title>Amir Imani | Mechanical Engineer</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #17151D;
-    --surface: #211E29;
-    --purple: #7040C0;
+    --purple: #552583;
+    --deep-purple: #21102f;
+    --dark: #160d20;
     --yellow: #FDB927;
-    --white: #F7F5F0;
-    --muted: #AAA5B5;
+    --white: #f8f5fc;
+    --muted: #c8bdd3;
 }
 
 * {
@@ -32,9 +27,9 @@ html {
 }
 
 body {
-    background: var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--dark);
     color: var(--white);
-    font-family: 'Space Grotesk', sans-serif;
     line-height: 1.6;
 }
 
@@ -43,30 +38,31 @@ body {
     margin: auto;
 }
 
-/* NAVIGATION */
+/* HEADER */
+
+header {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 0;
-    border-bottom: 1px solid #35313E;
+    gap: 20px;
 }
 
 .logo {
     font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -1px;
-}
-
-.logo span {
+    font-weight: 900;
     color: var(--yellow);
+    letter-spacing: 1px;
 }
 
 nav a {
-    color: var(--muted);
+    color: var(--white);
     text-decoration: none;
-    margin-left: 25px;
+    margin-left: 22px;
     font-size: 14px;
 }
 
@@ -74,228 +70,318 @@ nav a:hover {
     color: var(--yellow);
 }
 
-/* INTRO */
+/* HERO */
 
 .hero {
-    display: flex;
+    padding: 85px 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(85,37,131,0.65), transparent 40%),
+        linear-gradient(120deg, #21102f, #160d20);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
     align-items: center;
     gap: 55px;
-    padding: 95px 0 85px;
 }
 
-.profile {
-    width: 230px;
-    height: 270px;
-    flex-shrink: 0;
-    border: 3px solid var(--purple);
-    border-radius: 8px;
+.eyebrow {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    margin: 18px 0;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 580px;
+}
+
+.profile-frame {
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 1 / 1;
+    margin-left: auto;
+    border: 4px solid var(--yellow);
+    border-radius: 18px;
     overflow: hidden;
-    background: var(--surface);
+    background: var(--purple);
+    box-shadow: 15px 15px 0 rgba(85,37,131,0.5);
 }
 
-.profile img {
+.profile-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
-.hero-text .eyebrow {
-    color: var(--yellow);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-}
-
-h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.05;
-    letter-spacing: -3px;
-    margin-bottom: 22px;
-}
-
-h1 span {
-    color: var(--yellow);
-}
-
-.bio {
-    color: var(--muted);
-    font-size: 16px;
-    max-width: 570px;
-    margin-bottom: 28px;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
 }
 
 .button {
     display: inline-block;
+    padding: 12px 22px;
+    border-radius: 6px;
     background: var(--yellow);
-    color: #17151D;
-    padding: 12px 23px;
-    border-radius: 4px;
+    color: #21102f;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 14px;
+    font-weight: bold;
     transition: 0.2s;
 }
 
 .button:hover {
-    background: var(--white);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    background: white;
 }
 
-/* SECTION HEADINGS */
+.button-outline {
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    background: transparent;
+}
 
-.section {
-    padding: 55px 0 75px;
+/* SECTION */
+
+section {
+    padding: 75px 0;
 }
 
 .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 30px;
-    border-bottom: 1px solid #35313E;
-    padding-bottom: 17px;
+    margin-bottom: 35px;
+}
+
+.section-heading small {
+    color: var(--yellow);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 .section-heading h2 {
-    font-size: 32px;
-    letter-spacing: -1px;
+    font-size: clamp(30px, 4vw, 43px);
+    margin-top: 8px;
 }
 
-.section-heading span {
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin-top: 10px;
+}
+
+/* PROJECTS */
+
+.project {
+    background: #241532;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.project-header {
+    padding: 28px 30px 20px;
+}
+
+.project-number {
     color: var(--yellow);
     font-size: 12px;
+    font-weight: bold;
     letter-spacing: 2px;
-    font-weight: 700;
 }
 
-/* PROJECT GALLERY */
+.project-header h3 {
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.project-header p {
+    color: var(--muted);
+    max-width: 750px;
+}
 
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 8px;
+    padding: 0 12px 12px;
 }
 
-.project {
-    background: var(--surface);
-    border: 1px solid #35313E;
-    border-radius: 6px;
-    overflow: hidden;
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    border-radius: 7px;
+    background: var(--deep-purple);
     transition: 0.25s;
 }
 
-.project:hover {
-    transform: translateY(-5px);
-    border-color: var(--purple);
+.gallery img:hover {
+    transform: scale(1.015);
 }
 
-.project img {
-    width: 100%;
-    height: 230px;
-    display: block;
-    object-fit: cover;
-    background: #292532;
-}
-
-.project-info {
-    padding: 14px 16px;
-}
-
-.project-info h3 {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.project-info p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 4px;
+.project-footer {
+    padding: 15px 30px 28px;
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: bold;
 }
 
 /* VIDEO */
 
 .video-section {
-    background: var(--surface);
-    border: 1px solid #35313E;
-    border-left: 4px solid var(--yellow);
+    background: #21102f;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #100818;
+    border: 2px solid var(--purple);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ABOUT */
+
+.about-box {
     padding: 30px;
-    border-radius: 5px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
+    background: #241532;
+    border-left: 4px solid var(--yellow);
+    border-radius: 8px;
 }
 
-.video-section h3 {
-    font-size: 22px;
-    margin-bottom: 7px;
-}
-
-.video-section p {
+.about-box p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 16px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.skill {
+    padding: 8px 14px;
+    border: 1px solid rgba(253,185,39,0.5);
+    color: var(--yellow);
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: var(--purple);
+}
+
+.contact h2 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.contact p {
+    color: #eee4f8;
+    margin-bottom: 25px;
+}
+
+.contact .button {
+    background: var(--yellow);
 }
 
 /* FOOTER */
 
 footer {
-    border-top: 1px solid #35313E;
-    padding: 30px 0;
-    margin-top: 40px;
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
+    padding: 25px 0;
+    text-align: center;
+    color: #a99bb7;
     font-size: 13px;
-}
-
-footer a {
-    color: var(--yellow);
-    text-decoration: none;
 }
 
 /* MOBILE */
 
 @media (max-width: 750px) {
     .hero {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 60px 0;
-        gap: 30px;
+        padding: 55px 0;
     }
 
-    .profile {
-        width: 180px;
-        height: 210px;
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .profile-frame {
+        margin: auto;
+        max-width: 230px;
+        grid-row: 1;
+    }
+
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 0 15px 0 0;
     }
 
     .gallery {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .video-section {
-        flex-direction: column;
-        align-items: flex-start;
+    .gallery img {
+        height: 180px;
     }
 
-    nav a {
-        margin-left: 10px;
-        font-size: 12px;
+    section {
+        padding: 55px 0;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 450px) {
     .gallery {
         grid-template-columns: 1fr;
     }
 
-    .section-heading h2 {
-        font-size: 26px;
+    .gallery img {
+        height: 230px;
     }
 
-    footer {
-        flex-direction: column;
-        gap: 10px;
+    .project-header {
+        padding: 22px 20px 15px;
+    }
+
+    .project-footer {
+        padding: 10px 20px 22px;
     }
 }
 </style>
@@ -303,158 +389,224 @@ footer a {
 
 <body>
 
-<div class="container">
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">AMIR IMANI</div>
+            <div>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <div class="logo">AMIR<span>.</span></div>
+<main>
+
+<!-- INTRODUCTION -->
+
+<section class="hero">
+    <div class="container hero-content">
+
         <div>
-            <a href="#about">ABOUT</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#video">VIDEO</a>
-        </div>
-    </nav>
-
-    <!-- INTRODUCTION -->
-    <section class="hero" id="about">
-
-        <div class="profile">
-            <img
-                src="images/profile.jpg"
-                alt="Amir Imani"
-                onerror="this.style.display='none'">
-        </div>
-
-        <div class="hero-text">
-            <div class="eyebrow">MECHANICAL ENGINEER</div>
+            <div class="eyebrow">Mechanical Engineer</div>
 
             <h1>
-                AMIR<br>
-                <span>IMANI.</span>
+                ENGINEERING<br>
+                <span>ENERGY & DESIGN.</span>
             </h1>
 
-            <p class="bio">
-                Mechanical Engineer with a focus on Solar Energy
-                and Mechanical Design using SolidWorks.
-                Interested in renewable energy systems,
-                engineering design, and practical technical solutions.
+            <p>
+                Mechanical Engineer focused on Solar Energy,
+                photovoltaic systems, and mechanical design
+                using SolidWorks. Interested in developing
+                practical engineering solutions for a more
+                sustainable future.
             </p>
 
-            <a class="button" href="#projects">EXPLORE MY WORK ↘</a>
+            <div class="hero-buttons">
+                <a href="#projects" class="button">VIEW MY PROJECTS</a>
+                <a href="#contact" class="button button-outline">CONTACT ME</a>
+            </div>
         </div>
 
-    </section>
+        <div class="profile-frame">
+            <img src="images/profile.jpg" alt="Amir Imani - Mechanical Engineer">
+        </div>
 
-    <!-- PROJECT GALLERY -->
-    <section class="section" id="projects">
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="container">
 
         <div class="section-heading">
-            <h2>Selected Projects</h2>
-            <span>MY WORK / 01</span>
+            <small>Selected Work</small>
+            <h2>Engineering Projects</h2>
+            <p>
+                A selection of my work in solar energy and
+                mechanical design.
+            </p>
         </div>
 
-        <div class="gallery">
 
-            <article class="project">
-                <img src="images/project-01.jpg" alt="Project 01"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Mechanical Design</h3>
-                    <p>SolidWorks / 3D Modeling</p>
-                </div>
-            </article>
+        <!-- SOLAR PROJECT -->
 
-            <article class="project">
-                <img src="images/project-02.jpg" alt="Project 02"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Solar Energy</h3>
-                    <p>Photovoltaic Systems</p>
-                </div>
-            </article>
+        <article class="project">
 
-            <article class="project">
-                <img src="images/project-03.jpg" alt="Project 03"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Wind Turbine</h3>
-                    <p>ANSYS Fluent / CFD</p>
-                </div>
-            </article>
-
-            <article class="project">
-                <img src="images/project-04.jpg" alt="Project 04"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Robotics</h3>
-                    <p>Arduino / Mechanical Design</p>
-                </div>
-            </article>
-
-            <article class="project">
-                <img src="images/project-05.jpg" alt="Project 05"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Engineering Project</h3>
-                    <p>Design / Development</p>
-                </div>
-            </article>
-
-            <article class="project">
-                <img src="images/project-06.jpg" alt="Project 06"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Technical Design</h3>
-                    <p>Mechanical Engineering</p>
-                </div>
-            </article>
-
-            <article class="project">
-                <img src="images/project-07.jpg" alt="Project 07"
-                     onerror="this.closest('.project').remove()">
-                <div class="project-info">
-                    <h3>Additional Work</h3>
-                    <p>Engineering Portfolio</p>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- YOUTUBE VIDEO -->
-    <section class="section" id="video">
-
-        <div class="section-heading">
-            <h2>Solar Installation</h2>
-            <span>VIDEO / 02</span>
-        </div>
-
-        <div class="video-section">
-            <div>
-                <h3>Solar Panel Installation</h3>
+            <div class="project-header">
+                <div class="project-number">PROJECT 01 / SOLAR ENERGY</div>
+                <h3>Solar Energy & PV Systems</h3>
                 <p>
-                    Watch my solar panel installation project
-                    on a rooftop.
+                    Work and visual documentation related to
+                    photovoltaic systems, solar panel installations,
+                    and renewable energy solutions.
                 </p>
             </div>
 
-            <a class="button"
-               href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
-               target="_blank"
-               rel="noopener noreferrer">
-                WATCH ON YOUTUBE ↗
-            </a>
+            <div class="gallery">
+                <img src="images/solar.jpg" alt="Solar energy project 1">
+                <img src="images/solar-2.jpg" alt="Solar energy project 2">
+                <img src="images/solar-3.jpg" alt="Solar energy project 3">
+            </div>
+
+            <div class="project-footer">
+                RENEWABLE ENERGY / PHOTOVOLTAIC SYSTEMS
+            </div>
+
+        </article>
+
+
+        <!-- SOLIDWORKS PROJECT -->
+
+        <article class="project">
+
+            <div class="project-header">
+                <div class="project-number">PROJECT 02 / MECHANICAL DESIGN</div>
+                <h3>SolidWorks 3D Design</h3>
+                <p>
+                    Mechanical 3D modeling, part design,
+                    assemblies, and engineering visualization
+                    using SolidWorks.
+                </p>
+            </div>
+
+            <div class="gallery">
+                <img src="images/solidworks.jpg" alt="SolidWorks design 1">
+                <img src="images/solidworks-2.jpg" alt="SolidWorks design 2">
+                <img src="images/solidworks-3.jpg" alt="SolidWorks design 3">
+                <img src="images/solidworks-4.jpg" alt="SolidWorks design 4">
+                <img src="images/solidworks-5.jpg" alt="SolidWorks design 5">
+                <img src="images/solidworks-6.jpg" alt="SolidWorks design 6">
+                <img src="images/solidworks-8.jpg" alt="SolidWorks design 8">
+                <img src="images/solidworks-9.png" alt="SolidWorks design 9">
+                <img src="images/solidworks-10.png" alt="SolidWorks design 10">
+                <img src="images/solidworks-11.png" alt="SolidWorks design 11">
+            </div>
+
+            <div class="project-footer">
+                3D MODELING / CAD / MECHANICAL DESIGN
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+
+<!-- SOLAR PROJECT VIDEO -->
+
+<section class="video-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Project Video</small>
+            <h2>Solar Panel Rooftop Project</h2>
+            <p>
+                Watch the video presentation of my solar panel
+                rooftop project.
+            </p>
         </div>
 
-    </section>
+        <div class="video-frame">
+            <iframe
+                src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+                title="Solar Panel Rooftop Project"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <span>© 2026 Amir Imani</span>
-        <a href="mailto:YOUR_EMAIL@example.com">CONTACT ME ↗</a>
-    </footer>
+    </div>
+</section>
 
-</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>About Me</small>
+            <h2>Who I Am</h2>
+        </div>
+
+        <div class="about-box">
+            <p>
+                I am Amir Imani, a Mechanical Engineer with a
+                Master's degree in Mechanical Engineering.
+                My main areas of focus are solar energy,
+                photovoltaic systems, and mechanical design
+                using SolidWorks. I enjoy combining engineering
+                knowledge with practical design and sustainable
+                energy solutions.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Mechanical Engineering</span>
+                <span class="skill">Solar Energy</span>
+                <span class="skill">Photovoltaic Systems</span>
+                <span class="skill">SolidWorks</span>
+                <span class="skill">3D Modeling</span>
+                <span class="skill">ANSYS</span>
+                <span class="skill">MATLAB</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <h2>Let's Connect.</h2>
+        <p>
+            Interested in engineering projects or professional
+            opportunities? Feel free to contact me.
+        </p>
+
+        <a href="mailto:YOUR_EMAIL@example.com" class="button">
+            GET IN TOUCH
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Amir Imani. All rights reserved.
+    </div>
+</footer>
 
 </body>
 </html>
