@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Amir Imani | Mechanical Engineer & Renewable Energy</title>
-<meta name="description" content="Amir Imani — Mechanical Engineer focused on photovoltaic systems, renewable energy and SolidWorks design.">
+<title>Amir Imani | Mechanical Engineer | Solar Energy & Industrial Design</title>
+<meta name="description" content="Amir Imani — Mechanical Engineer focused on practical and theoretical solar energy, industrial design and SolidWorks.">
 <meta name="theme-color" content="#3B1764">
 
 <style>
@@ -520,7 +520,7 @@ body.rtl .hero h1 { letter-spacing: 0; }
   translate: 0 var(--gear-drift, 0px);
   pointer-events: none;
   user-select: none;
-  opacity: .075;
+  opacity: .085;
   color: #f6eaff;
   filter: drop-shadow(0 0 14px rgba(253,185,39,.08));
   overflow: visible;
@@ -552,7 +552,7 @@ main, main > section, .hero, .projects, .resume-section, footer {
   .xray-gear {
     width: 92vw;
     right: -5vw;
-    opacity: .06;
+    opacity: .07;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -581,7 +581,7 @@ main, main > section, .hero, .projects, .resume-section, footer {
 
 <!-- Decorative X-ray gear background -->
 <div class="xray-gear" id="xrayGear" aria-hidden="true">
-  <svg viewBox="0 0 800 800" role="presentation">
+  <svg id="xrayGearSvg" viewBox="0 0 1200 800" role="presentation">
     <defs>
       <radialGradient id="xrayGlow">
         <stop offset="0" stop-color="#FDB927" stop-opacity=".12"/>
@@ -645,7 +645,7 @@ main, main > section, .hero, .projects, .resume-section, footer {
 <section class="hero" id="home">
   <div class="container hero-content">
     <div>
-      <div class="eyebrow" data-i18n="heroEyebrow">Mechanical Engineer · Renewable Energy</div>
+      <div class="eyebrow" data-i18n="heroEyebrow">Mechanical Engineer · Solar Energy & Industrial Design</div>
 
       <h1>
         <span data-i18n="heroLine1">Engineering</span><br>
@@ -654,9 +654,7 @@ main, main > section, .hero, .projects, .resume-section, footer {
       </h1>
 
       <p class="hero-description" data-i18n="heroDescription">
-        I am Amir Imani, a Mechanical Engineer focused on photovoltaic systems,
-        renewable energy and 3D mechanical design. I combine engineering
-        knowledge with practical experience to develop effective technical solutions.
+        I am Amir Imani, a Mechanical Engineer focused on the theory and practical application of solar energy, alongside industrial and 3D mechanical design.
       </p>
 
       <div class="hero-buttons">
@@ -684,18 +682,13 @@ main, main > section, .hero, .projects, .resume-section, footer {
 
     <div class="about-grid">
       <div class="panel">
-        <h3 data-i18n="aboutCardTitle">Mechanical Engineering & Energy</h3>
+        <h3 data-i18n="aboutCardTitle">Solar Energy & Industrial Design</h3>
         <p data-i18n="aboutText">
-          I am a Mechanical Engineer with experience in photovoltaic systems,
-          wind energy, mechanical design and industrial processes.
-          My interests include renewable energy technologies, robotics
-          and engineering innovation. I am currently based in Yerevan, Armenia,
-          and interested in international engineering opportunities.
+          I am a Mechanical Engineer focused on the theoretical and practical aspects of solar energy and industrial design. My background also includes 3D mechanical design and engineering tools. I am currently based in Yerevan, Armenia, and interested in international engineering opportunities.
         </p>
 
         <div class="skills">
           <span class="skill">Photovoltaics</span>
-          <span class="skill">Wind Energy</span>
           <span class="skill">SolidWorks</span>
           <span class="skill">ANSYS</span>
           <span class="skill">Mechanical Design</span>
@@ -872,17 +865,17 @@ const translations = {
     navProjects: "Projects",
     navResume: "CV",
     navContact: "Contact",
-    heroEyebrow: "Mechanical Engineer · Renewable Energy",
+    heroEyebrow: "Mechanical Engineer · Solar Energy & Industrial Design",
     heroLine1: "Engineering",
     heroLine2: "Ideas into",
     heroLine3: "Reality.",
-    heroDescription: "I am Amir Imani, a Mechanical Engineer focused on photovoltaic systems, renewable energy and 3D mechanical design. I combine engineering knowledge with practical experience to develop effective technical solutions.",
+    heroDescription: "I am Amir Imani, a Mechanical Engineer focused on the theory and practical application of solar energy, alongside industrial and 3D mechanical design.",
     viewProjects: "Explore Projects",
     downloadCV: "Download CV ↓",
     aboutEyebrow: "A little about me",
     aboutTitle: "About Me",
-    aboutCardTitle: "Mechanical Engineering & Energy",
-    aboutText: "I am a Mechanical Engineer with experience in photovoltaic systems, wind energy, mechanical design and industrial processes. My interests include renewable energy technologies, robotics and engineering innovation. I am currently based in Yerevan, Armenia, and interested in international engineering opportunities.",
+    aboutCardTitle: "Solar Energy & Industrial Design",
+    aboutText: "I am a Mechanical Engineer focused on the theoretical and practical aspects of solar energy and industrial design. My background also includes 3D mechanical design and engineering tools. I am currently based in Yerevan, Armenia, and interested in international engineering opportunities.",
     languagesTitle: "Languages",
     persian: "Persian",
     native: "Native",
@@ -890,7 +883,7 @@ const translations = {
     english: "English",
     projectsEyebrow: "Selected work",
     projectsTitle: "Projects & Portfolio",
-    projectsDescription: "A selection of my work in renewable energy and mechanical engineering.",
+    projectsDescription: "A selection of my solar energy and industrial design work.",
     solidworksTitle: "01 / SolidWorks & 3D Design",
     solidworksDescription: "Mechanical modeling, engineering components and 3D design projects.",
     solarTitle: "02 / Solar Energy",
@@ -899,11 +892,11 @@ const translations = {
     resumeEyebrow: "Professional background",
     resumeTitle: "My Curriculum Vitae",
     resumeCardTitle: "Explore my professional profile",
-    resumeText: "Discover my education, professional experience, technical skills and certifications in mechanical engineering and renewable energy. My CV is available in German as a PDF document.",
+    resumeText: "Discover my education, professional experience, technical skills and certifications in mechanical engineering, solar energy and industrial design. My CV is available in German as a PDF document.",
     contactEyebrow: "Let's connect",
     contactTitle: "Contact",
     contactDescription: "Interested in working together or discussing an engineering project? Feel free to get in touch.",
-    footerText: "Mechanical Engineer | Renewable Energy",
+    footerText: "Mechanical Engineer | Solar Energy & Industrial Design",
     visitorLabel: "Total site views"
   },
 
@@ -917,13 +910,13 @@ const translations = {
     heroLine1: "Technische",
     heroLine2: "Ideen in die",
     heroLine3: "Realität.",
-    heroDescription: "Ich bin Amir Imani, Maschinenbauingenieur mit Schwerpunkt auf Photovoltaiksystemen, erneuerbaren Energien und mechanischer 3D-Konstruktion. Ich verbinde technisches Wissen mit praktischer Erfahrung, um effektive technische Lösungen zu entwickeln.",
+    heroDescription: "Ich bin Amir Imani, Maschinenbauingenieur mit Schwerpunkt auf Theorie und praktischer Anwendung der Solarenergie sowie Industriedesign und mechanischer 3D-Konstruktion.",
     viewProjects: "Projekte ansehen",
     downloadCV: "Lebenslauf herunterladen ↓",
     aboutEyebrow: "Ein wenig über mich",
     aboutTitle: "Über mich",
-    aboutCardTitle: "Maschinenbau & Energie",
-    aboutText: "Ich bin Maschinenbauingenieur und verfüge über Erfahrung mit Photovoltaikanlagen, Windenergie, mechanischer Konstruktion und industriellen Prozessen. Meine Interessen umfassen erneuerbare Energietechnologien, Robotik und technische Innovation. Derzeit lebe ich in Jerewan, Armenien, und interessiere mich für internationale berufliche Möglichkeiten im Ingenieurwesen.",
+    aboutCardTitle: "Solarenergie & Industriedesign",
+    aboutText: "Ich bin Maschinenbauingenieur mit Schwerpunkt auf den theoretischen Grundlagen und der praktischen Anwendung der Solarenergie sowie auf Industriedesign. Mein Hintergrund umfasst außerdem mechanische 3D-Konstruktion und technische Werkzeuge. Derzeit lebe ich in Jerewan, Armenien, und interessiere mich für internationale berufliche Möglichkeiten.",
     languagesTitle: "Sprachen",
     persian: "Persisch",
     native: "Muttersprache",
@@ -931,7 +924,7 @@ const translations = {
     english: "Englisch",
     projectsEyebrow: "Ausgewählte Arbeiten",
     projectsTitle: "Projekte & Portfolio",
-    projectsDescription: "Eine Auswahl meiner Arbeiten im Bereich erneuerbare Energien und Maschinenbau.",
+    projectsDescription: "Eine Auswahl meiner Arbeiten im Bereich Solarenergie und Industriedesign.",
     solidworksTitle: "01 / SolidWorks & 3D-Konstruktion",
     solidworksDescription: "Mechanische Modellierung, technische Bauteile und 3D-Konstruktionsprojekte.",
     solarTitle: "02 / Solarenergie",
@@ -940,11 +933,11 @@ const translations = {
     resumeEyebrow: "Beruflicher Hintergrund",
     resumeTitle: "Mein Lebenslauf",
     resumeCardTitle: "Mein berufliches Profil",
-    resumeText: "Erfahren Sie mehr über meine Ausbildung, Berufserfahrung, technischen Kenntnisse und Zertifikate im Maschinenbau und im Bereich erneuerbare Energien. Mein Lebenslauf steht als PDF-Dokument auf Deutsch zur Verfügung.",
+    resumeText: "Erfahren Sie mehr über meine Ausbildung, Berufserfahrung, technischen Kenntnisse und Zertifikate in Maschinenbau, Solarenergie und Industriedesign. Mein Lebenslauf steht als PDF-Dokument auf Deutsch zur Verfügung.",
     contactEyebrow: "Kontakt aufnehmen",
     contactTitle: "Kontakt",
     contactDescription: "Haben Sie Interesse an einer Zusammenarbeit oder möchten Sie ein technisches Projekt besprechen? Ich freue mich auf Ihre Nachricht.",
-    footerText: "Maschinenbauingenieur | Erneuerbare Energien",
+    footerText: "Maschinenbauingenieur | Solarenergie & Industriedesign",
     visitorLabel: "Website-Aufrufe insgesamt"
   },
 
@@ -958,13 +951,13 @@ const translations = {
     heroLine1: "تبدیل",
     heroLine2: "ایده‌های مهندسی",
     heroLine3: "به واقعیت.",
-    heroDescription: "من امیر ایمانی هستم؛ مهندس مکانیک با تمرکز بر سیستم‌های فتوولتائیک، انرژی‌های تجدیدپذیر و طراحی سه‌بعدی مکانیکی. دانش مهندسی را با تجربه عملی ترکیب می‌کنم تا راهکارهای فنی مؤثر توسعه دهم.",
+    heroDescription: "من امیر ایمانی هستم؛ مهندس مکانیک با تمرکز بر مبانی تئوری و کاربرد عملی انرژی خورشیدی، در کنار طراحی صنعتی و طراحی سه‌بعدی مکانیکی.",
     viewProjects: "مشاهده پروژه‌ها",
     downloadCV: "دانلود رزومه ↓",
     aboutEyebrow: "کمی درباره من",
     aboutTitle: "درباره من",
-    aboutCardTitle: "مهندسی مکانیک و انرژی",
-    aboutText: "من مهندس مکانیک هستم و در زمینه سیستم‌های فتوولتائیک، انرژی بادی، طراحی مکانیکی و فرایندهای صنعتی تجربه دارم. به فناوری‌های انرژی تجدیدپذیر، رباتیک و نوآوری مهندسی علاقه‌مندم. در حال حاضر در ایروان ارمنستان زندگی می‌کنم و به فرصت‌های شغلی بین‌المللی در حوزه مهندسی علاقه دارم.",
+    aboutCardTitle: "انرژی خورشیدی و طراحی صنعتی",
+    aboutText: "من مهندس مکانیک هستم و تمرکزم بر مبانی تئوری و کاربرد عملی انرژی خورشیدی و همچنین طراحی صنعتی است. زمینه کاری من شامل طراحی سه‌بعدی مکانیکی و ابزارهای مهندسی نیز می‌شود. در حال حاضر در ایروان ارمنستان زندگی می‌کنم و به فرصت‌های شغلی بین‌المللی علاقه‌مندم.",
     languagesTitle: "زبان‌ها",
     persian: "فارسی",
     native: "زبان مادری",
@@ -972,7 +965,7 @@ const translations = {
     english: "انگلیسی",
     projectsEyebrow: "نمونه کارها",
     projectsTitle: "پروژه‌ها و نمونه‌کارها",
-    projectsDescription: "منتخبی از فعالیت‌های من در حوزه انرژی‌های تجدیدپذیر و مهندسی مکانیک.",
+    projectsDescription: "منتخبی از فعالیت‌های من در حوزه انرژی خورشیدی و طراحی صنعتی.",
     solidworksTitle: "۰۱ / سالیدورکس و طراحی سه‌بعدی",
     solidworksDescription: "مدل‌سازی مکانیکی، قطعات مهندسی و پروژه‌های طراحی سه‌بعدی.",
     solarTitle: "۰۲ / انرژی خورشیدی",
@@ -981,11 +974,11 @@ const translations = {
     resumeEyebrow: "سوابق حرفه‌ای",
     resumeTitle: "رزومه من",
     resumeCardTitle: "مشاهده سوابق حرفه‌ای",
-    resumeText: "با تحصیلات، سوابق کاری، مهارت‌های فنی و مدارک من در حوزه مهندسی مکانیک و انرژی‌های تجدیدپذیر آشنا شوید. رزومه من به زبان آلمانی و در قالب PDF در دسترس است.",
+    resumeText: "با تحصیلات، سوابق کاری، مهارت‌های فنی و مدارک من در حوزه مهندسی مکانیک، انرژی خورشیدی و طراحی صنعتی آشنا شوید. رزومه من به زبان آلمانی و در قالب PDF در دسترس است.",
     contactEyebrow: "در ارتباط باشیم",
     contactTitle: "ارتباط با من",
     contactDescription: "اگر به همکاری یا گفت‌وگو درباره یک پروژه مهندسی علاقه‌مند هستید، خوشحال می‌شوم با من در ارتباط باشید.",
-    footerText: "مهندس مکانیک | انرژی‌های تجدیدپذیر",
+    footerText: "مهندس مکانیک | انرژی خورشیدی و طراحی صنعتی",
     visitorLabel: "مجموع بازدیدهای سایت"
   }
 };
@@ -1144,14 +1137,26 @@ document.addEventListener("keydown", event => {
     holes.appendChild(inner);
   }
 
+  // Add a smaller, physically coupled companion gear to the right.
+  // Its pitch radius is scaled to 52%, so it rotates in the opposite direction
+  // at roughly 1 / 0.52 times the angular speed of the main gear.
+  const svg = document.getElementById("xrayGearSvg");
+  const rotor2 = rotor.cloneNode(true);
+  rotor2.setAttribute("id", "gearRotor2");
+  rotor2.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+  rotor2.setAttribute("transform", "translate(532 0) scale(0.52) translate(-400 -400)");
+  svg.appendChild(rotor2);
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let ticking = false;
   function updateFromScroll() {
     const y = window.scrollY || 0;
-    // Very restrained motion: the gear drifts down and rotates slowly as the page scrolls.
+    // The coupled gear pair drifts with the page and rotates faster in opposite directions.
     gear.style.translate = `0 ${Math.min(y * 0.035, 70)}px`;
-    rotor.setAttribute("transform", `rotate(${(y * 0.008).toFixed(2)} 400 400)`);
+    const angle = y * 0.025;
+    rotor.setAttribute("transform", `rotate(${angle.toFixed(2)} 400 400)`);
+    rotor2.setAttribute("transform", `translate(532 0) scale(0.52) translate(-400 -400) rotate(${(-angle / 0.52).toFixed(2)} 400 400)`);
     ticking = false;
   }
   window.addEventListener("scroll", () => {
