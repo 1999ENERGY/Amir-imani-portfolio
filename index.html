@@ -7,19 +7,19 @@
 
 <title>Amir Imani | Mechanical Engineer & Renewable Energy</title>
 <meta name="description" content="Amir Imani — Mechanical Engineer focused on photovoltaic systems, renewable energy and SolidWorks design.">
-<meta name="theme-color" content="#552583">
+<meta name="theme-color" content="#3B1764">
 
 <style>
 :root {
-  --purple: #552583;
-  --purple-dark: #35145c;
-  --purple-deep: #210e38;
+  --purple: #3B1764;
+  --purple-dark: #2b104b;
+  --purple-deep: #210d3a;
   --gold: #FDB927;
-  --cream: #f8f5ef;
+  --cream: #fffaf1;
   --white: #ffffff;
-  --muted: #c9bfd5;
-  --card: rgba(255,255,255,0.055);
-  --border: rgba(253,185,39,0.22);
+  --muted: #e0d6ed;
+  --card: rgba(255,255,255,.075);
+  --border: #FDB927;
 }
 
 * {
@@ -28,21 +28,18 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: var(--purple-deep);
+  background: var(--purple);
   color: var(--cream);
-  line-height: 1.7;
+  line-height: 1.75;
+  font-size: 16px;
+  font-weight: 500;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 .container {
   width: min(1120px, 90%);
@@ -53,13 +50,13 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(33,14,56,0.94);
+  background: rgba(43,16,75,.97);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--gold);
 }
 
 .nav {
-  min-height: 76px;
+  min-height: 78px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -67,27 +64,27 @@ header {
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
   color: var(--gold);
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 25px;
 }
 
 .nav-links a {
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 700;
   transition: .2s;
 }
 
-.nav-links a:hover {
-  color: var(--gold);
-}
+.nav-links a:hover { color: var(--gold); }
 
 .language-switch {
   display: flex;
@@ -96,26 +93,26 @@ header {
 
 .language-switch button {
   background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 6px 9px;
-  border-radius: 7px;
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  padding: 7px 10px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .language-switch button.active,
 .language-switch button:hover {
   background: var(--gold);
-  color: var(--purple-deep);
-  border-color: var(--gold);
+  color: var(--purple-dark);
 }
 
 .hero {
   padding: 105px 0 90px;
   background:
-    radial-gradient(circle at 80% 20%, rgba(110,55,160,.4), transparent 35%),
-    linear-gradient(135deg, #35145c, #210e38);
+    radial-gradient(circle at 80% 20%, rgba(120,75,175,.35), transparent 38%),
+    var(--purple);
 }
 
 .hero-content {
@@ -128,27 +125,27 @@ header {
 .eyebrow {
   color: var(--gold);
   text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: bold;
-  margin-bottom: 20px;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 6vw, 66px);
-  line-height: 1.12;
-  margin-bottom: 20px;
-  letter-spacing: -2px;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+  letter-spacing: -1.5px;
+  font-weight: 900;
 }
 
-.hero h1 span {
-  color: var(--gold);
-}
+.hero h1 span { color: var(--gold); }
 
 .hero-description {
   color: var(--muted);
   max-width: 590px;
   font-size: 16px;
+  font-weight: 500;
   margin-bottom: 30px;
 }
 
@@ -162,10 +159,10 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 21px;
+  padding: 13px 22px;
   border-radius: 7px;
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 800;
   transition: .2s;
   cursor: pointer;
 }
@@ -181,12 +178,12 @@ header {
 }
 
 .btn-outline {
-  border: 1px solid var(--gold);
+  border: 2px solid var(--gold);
   color: var(--gold);
 }
 
 .btn-outline:hover {
-  background: rgba(253,185,39,.1);
+  background: rgba(253,185,39,.12);
   transform: translateY(-2px);
 }
 
@@ -194,9 +191,9 @@ header {
   width: min(100%, 330px);
   margin: auto;
   padding: 9px;
-  border: 1px solid var(--gold);
-  border-radius: 18px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  border: 3px solid var(--gold);
+  border-radius: 17px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.3);
   transform: rotate(2deg);
 }
 
@@ -205,23 +202,18 @@ header {
   width: 100%;
   height: 390px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 9px;
 }
 
-.section {
-  padding: 85px 0;
-}
+.section { padding: 85px 0; }
 
-.section-heading {
-  margin-bottom: 38px;
-}
+.section-heading { margin-bottom: 38px; }
 
-.section-heading .eyebrow {
-  margin-bottom: 8px;
-}
+.section-heading .eyebrow { margin-bottom: 8px; }
 
 .section-heading h2 {
-  font-size: 32px;
+  font-size: 34px;
+  font-weight: 900;
   color: var(--cream);
 }
 
@@ -234,97 +226,95 @@ header {
 .about-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
-  gap: 35px;
+  gap: 28px;
 }
 
 .panel {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 2px solid var(--gold);
+  border-radius: 13px;
   padding: 28px;
 }
 
 .panel h3 {
   color: var(--gold);
-  margin-bottom: 12px;
-  font-size: 18px;
+  margin-bottom: 13px;
+  font-size: 19px;
+  font-weight: 800;
 }
 
 .panel p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 19px;
 }
 
 .skill {
-  border: 1px solid var(--border);
+  border: 1px solid var(--gold);
   color: var(--cream);
   border-radius: 6px;
   padding: 6px 11px;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .language-list {
   display: grid;
-  gap: 13px;
+  gap: 14px;
 }
 
 .language-row {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 9px;
-  font-size: 14px;
+  border-bottom: 1px solid rgba(253,185,39,.4);
+  padding-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .language-row strong {
   color: var(--gold);
+  font-weight: 800;
 }
 
 .projects {
-  background: #2a1048;
+  background: var(--purple-dark);
 }
 
-.project-block {
-  margin-bottom: 65px;
-}
+.project-block { margin-bottom: 65px; }
+.project-block:last-child { margin-bottom: 0; }
 
-.project-block:last-child {
-  margin-bottom: 0;
-}
-
-.project-title {
-  margin-bottom: 20px;
-}
+.project-title { margin-bottom: 20px; }
 
 .project-title h3 {
-  font-size: 23px;
+  font-size: 25px;
   color: var(--gold);
+  font-weight: 900;
 }
 
 .project-title p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
+  gap: 14px;
 }
 
 .gallery-item {
   overflow: hidden;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--purple-dark);
+  border: 3px solid var(--gold);
+  background: var(--purple);
   aspect-ratio: 4 / 3;
 }
 
@@ -337,23 +327,21 @@ header {
   cursor: zoom-in;
 }
 
-.gallery-item:hover img {
-  transform: scale(1.06);
-}
+.gallery-item:hover img { transform: scale(1.06); }
 
-.video-section {
-  margin-top: 30px;
-}
+.video-section { margin-top: 30px; }
 
 .video-section h4 {
   color: var(--gold);
-  margin-bottom: 12px;
+  margin-bottom: 13px;
+  font-size: 19px;
+  font-weight: 800;
 }
 
 .video-frame {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
+  border: 3px solid var(--gold);
   border-radius: 12px;
   overflow: hidden;
   background: #000;
@@ -366,13 +354,13 @@ header {
 }
 
 .resume-section {
-  background: linear-gradient(135deg, #35145c, #210e38);
+  background: var(--purple);
 }
 
 .resume-card {
-  border: 1px solid var(--gold);
-  background: rgba(255,255,255,.045);
-  border-radius: 16px;
+  border: 2px solid var(--gold);
+  background: var(--card);
+  border-radius: 15px;
   padding: 38px;
   display: flex;
   justify-content: space-between;
@@ -382,12 +370,13 @@ header {
 
 .resume-card h3 {
   font-size: 25px;
+  font-weight: 900;
   margin-bottom: 8px;
 }
 
 .resume-card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   max-width: 550px;
 }
 
@@ -398,55 +387,52 @@ header {
 }
 
 .contact-item {
-  padding: 23px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  padding: 24px;
+  border: 2px solid var(--gold);
+  border-radius: 11px;
   background: var(--card);
 }
 
 .contact-item h3 {
   color: var(--gold);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 800;
   margin-bottom: 8px;
 }
 
 .contact-item a,
 .contact-item p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.contact-item a:hover {
-  color: var(--gold);
-}
+.contact-item a:hover { color: var(--gold); }
 
 footer {
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
   padding: 25px 0;
   color: var(--muted);
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-footer span {
-  color: var(--gold);
-}
+footer span { color: var(--gold); }
 
 .lightbox {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: rgba(0,0,0,.92);
+  background: rgba(0,0,0,.94);
   align-items: center;
   justify-content: center;
   padding: 25px;
 }
 
-.lightbox.show {
-  display: flex;
-}
+.lightbox.show { display: flex; }
 
 .lightbox img {
   max-width: 95%;
@@ -460,7 +446,7 @@ footer span {
   top: 20px;
   right: 28px;
   color: white;
-  font-size: 36px;
+  font-size: 38px;
   cursor: pointer;
 }
 
@@ -469,21 +455,8 @@ body.rtl {
   text-align: right;
 }
 
-body.rtl .eyebrow {
-  letter-spacing: 1px;
-}
-
-body.rtl .hero h1 {
-  letter-spacing: 0;
-}
-
-body.rtl .resume-card {
-  text-align: right;
-}
-
-body.rtl .language-row {
-  flex-direction: row;
-}
+body.rtl .eyebrow { letter-spacing: 1px; }
+body.rtl .hero h1 { letter-spacing: 0; }
 
 @media(max-width: 800px) {
   .nav {
@@ -499,65 +472,41 @@ body.rtl .language-row {
     flex-wrap: wrap;
   }
 
-  .hero {
-    padding: 70px 0;
-  }
+  .hero { padding: 70px 0; }
 
   .hero-content,
   .about-grid {
     grid-template-columns: 1fr;
   }
 
-  .profile-frame {
-    max-width: 270px;
-  }
+  .profile-frame { max-width: 270px; }
 
-  .profile-frame img {
-    height: 320px;
-  }
+  .profile-frame img { height: 320px; }
 
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
 
   .resume-card {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
+  .contact-grid { grid-template-columns: 1fr; }
 }
 
 @media(max-width: 480px) {
-  .container {
-    width: 91%;
-  }
+  .container { width: 91%; }
 
-  .hero h1 {
-    font-size: 40px;
-  }
+  .hero h1 { font-size: 40px; }
 
-  .section {
-    padding: 65px 0;
-  }
+  .section { padding: 65px 0; }
 
-  .gallery {
-    gap: 8px;
-  }
+  .gallery { gap: 9px; }
 
-  .section-heading h2 {
-    font-size: 27px;
-  }
+  .section-heading h2 { font-size: 28px; }
 
-  .nav-links {
-    font-size: 12px;
-  }
+  .resume-card { padding: 25px; }
 
-  .resume-card {
-    padding: 25px;
-  }
+  .logo { font-size: 18px; }
 }
 </style>
 </head>
@@ -566,7 +515,7 @@ body.rtl .language-row {
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#home">AMI.</a>
+    <a class="logo" href="#home">AMIR IMANI</a>
 
     <nav class="nav-links">
       <a href="#home" data-i18n="navHome">Home</a>
@@ -678,36 +627,10 @@ body.rtl .language-row {
       </p>
     </div>
 
+    <!-- PROJECT 01: SOLIDWORKS FIRST -->
     <div class="project-block">
       <div class="project-title">
-        <h3 data-i18n="solarTitle">01 / Solar Energy</h3>
-        <p data-i18n="solarDescription">
-          Photovoltaic systems, rooftop solar installations and renewable energy solutions.
-        </p>
-      </div>
-
-      <div class="gallery">
-        <div class="gallery-item"><img src="images/solar.jpg" alt="Solar project 1"></div>
-        <div class="gallery-item"><img src="images/solar-2.jpg" alt="Solar project 2"></div>
-        <div class="gallery-item"><img src="images/solar-3.jpg" alt="Solar project 3"></div>
-      </div>
-
-      <div class="video-section">
-        <h4 data-i18n="videoTitle">Project Video</h4>
-        <div class="video-frame">
-          <iframe
-            src="https://www.youtube.com/embed/OkdU6aMlsCs"
-            title="Solar Energy Project"
-            loading="lazy"
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-block">
-      <div class="project-title">
-        <h3 data-i18n="solidworksTitle">02 / SolidWorks & 3D Design</h3>
+        <h3 data-i18n="solidworksTitle">01 / SolidWorks & 3D Design</h3>
         <p data-i18n="solidworksDescription">
           Mechanical modeling, engineering components and 3D design projects.
         </p>
@@ -726,6 +649,36 @@ body.rtl .language-row {
         <div class="gallery-item"><img src="images/solidworks-11.png" alt="SolidWorks project 11"></div>
       </div>
     </div>
+
+    <!-- PROJECT 02: SOLAR ENERGY SECOND -->
+    <div class="project-block">
+      <div class="project-title">
+        <h3 data-i18n="solarTitle">02 / Solar Energy</h3>
+        <p data-i18n="solarDescription">
+          Photovoltaic systems, rooftop solar installations and renewable energy solutions.
+        </p>
+      </div>
+
+      <div class="gallery">
+        <div class="gallery-item"><img src="images/solar.jpg" alt="Solar project 1"></div>
+        <div class="gallery-item"><img src="images/solar-2.jpg" alt="Solar project 2"></div>
+        <div class="gallery-item"><img src="images/solar-3.jpg" alt="Solar project 3"></div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE VIDEO AFTER BOTH PROJECTS -->
+    <div class="video-section">
+      <h4 data-i18n="videoTitle">Solar Project Video</h4>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/OkdU6aMlsCs"
+          title="Solar Energy Project"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -790,7 +743,8 @@ body.rtl .language-row {
 
 <footer>
   <div class="container">
-    © 2026 <span>Amir Imani</span> · <span data-i18n="footerText">Mechanical Engineer | Renewable Energy</span>
+    © 2026 <span>Amir Imani</span> ·
+    <span data-i18n="footerText">Mechanical Engineer | Renewable Energy</span>
   </div>
 </footer>
 
@@ -826,11 +780,11 @@ const translations = {
     projectsEyebrow: "Selected work",
     projectsTitle: "Projects & Portfolio",
     projectsDescription: "A selection of my work in renewable energy and mechanical engineering.",
-    solarTitle: "01 / Solar Energy",
-    solarDescription: "Photovoltaic systems, rooftop solar installations and renewable energy solutions.",
-    videoTitle: "Project Video",
-    solidworksTitle: "02 / SolidWorks & 3D Design",
+    solidworksTitle: "01 / SolidWorks & 3D Design",
     solidworksDescription: "Mechanical modeling, engineering components and 3D design projects.",
+    solarTitle: "02 / Solar Energy",
+    solarDescription: "Photovoltaic systems, rooftop solar installations and renewable energy solutions.",
+    videoTitle: "Solar Project Video",
     resumeEyebrow: "Professional background",
     resumeTitle: "My Curriculum Vitae",
     resumeCardTitle: "Explore my professional profile",
@@ -866,11 +820,11 @@ const translations = {
     projectsEyebrow: "Ausgewählte Arbeiten",
     projectsTitle: "Projekte & Portfolio",
     projectsDescription: "Eine Auswahl meiner Arbeiten im Bereich erneuerbare Energien und Maschinenbau.",
-    solarTitle: "01 / Solarenergie",
-    solarDescription: "Photovoltaikanlagen, Dachinstallationen und Lösungen für erneuerbare Energien.",
-    videoTitle: "Projektvideo",
-    solidworksTitle: "02 / SolidWorks & 3D-Konstruktion",
+    solidworksTitle: "01 / SolidWorks & 3D-Konstruktion",
     solidworksDescription: "Mechanische Modellierung, technische Bauteile und 3D-Konstruktionsprojekte.",
+    solarTitle: "02 / Solarenergie",
+    solarDescription: "Photovoltaikanlagen, Dachinstallationen und Lösungen für erneuerbare Energien.",
+    videoTitle: "Solarprojekt – Video",
     resumeEyebrow: "Beruflicher Hintergrund",
     resumeTitle: "Mein Lebenslauf",
     resumeCardTitle: "Mein berufliches Profil",
@@ -906,11 +860,11 @@ const translations = {
     projectsEyebrow: "نمونه کارها",
     projectsTitle: "پروژه‌ها و نمونه‌کارها",
     projectsDescription: "منتخبی از فعالیت‌های من در حوزه انرژی‌های تجدیدپذیر و مهندسی مکانیک.",
-    solarTitle: "۰۱ / انرژی خورشیدی",
-    solarDescription: "سیستم‌های فتوولتائیک، نصب پنل‌های خورشیدی و راهکارهای انرژی تجدیدپذیر.",
-    videoTitle: "ویدئوی پروژه",
-    solidworksTitle: "۰۲ / سالیدورکس و طراحی سه‌بعدی",
+    solidworksTitle: "۰۱ / سالیدورکس و طراحی سه‌بعدی",
     solidworksDescription: "مدل‌سازی مکانیکی، قطعات مهندسی و پروژه‌های طراحی سه‌بعدی.",
+    solarTitle: "۰۲ / انرژی خورشیدی",
+    solarDescription: "سیستم‌های فتوولتائیک، نصب پنل‌های خورشیدی و راهکارهای انرژی تجدیدپذیر.",
+    videoTitle: "ویدئوی پروژه خورشیدی",
     resumeEyebrow: "سوابق حرفه‌ای",
     resumeTitle: "رزومه من",
     resumeCardTitle: "مشاهده سوابق حرفه‌ای",
