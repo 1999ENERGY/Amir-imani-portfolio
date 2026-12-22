@@ -508,20 +508,21 @@ body.rtl .hero h1 { letter-spacing: 0; }
   .logo { font-size: 18px; }
 }
 
-/* Subtle X-ray gear: fixed behind the entire portfolio */
+/* One continuous X-ray gear layer behind every page section */
 .xray-gear {
   position: fixed;
   z-index: 0;
-  top: 8vh;
-  right: -7vw;
-  width: min(82vw, 980px);
+  top: 50%;
+  right: 3vw;
+  width: min(78vmin, 860px);
   aspect-ratio: 1;
+  transform: translateY(-50%);
+  translate: 0 var(--gear-drift, 0px);
   pointer-events: none;
   user-select: none;
-  opacity: .085;
+  opacity: .075;
   color: #f6eaff;
-  filter: drop-shadow(0 0 16px rgba(253,185,39,.10));
-  will-change: transform;
+  filter: drop-shadow(0 0 14px rgba(253,185,39,.08));
   overflow: visible;
 }
 .xray-gear svg {
@@ -529,7 +530,6 @@ body.rtl .hero h1 { letter-spacing: 0; }
   width: 100%;
   height: 100%;
   overflow: visible;
-  animation: xrayBreath 19s ease-in-out infinite alternate;
 }
 .xray-gear .gear-line {
   fill: none;
@@ -537,41 +537,31 @@ body.rtl .hero h1 { letter-spacing: 0; }
   stroke-width: 1.15;
   vector-effect: non-scaling-stroke;
 }
-.xray-gear .gear-gold {
-  stroke: var(--gold);
-  stroke-width: 1;
-}
-.xray-gear .gear-faint {
-  opacity: .48;
-  stroke-width: .8;
-}
-.xray-gear .gear-hatch {
-  opacity: .30;
-  stroke-width: .65;
-}
-main, footer {
+.xray-gear .gear-gold { stroke: var(--gold); stroke-width: 1; }
+.xray-gear .gear-faint { opacity: .48; stroke-width: .8; }
+.xray-gear .gear-hatch { opacity: .30; stroke-width: .65; }
+
+/* Transparent section backgrounds let the same gear show through the whole page. */
+main, main > section, .hero, .projects, .resume-section, footer {
   position: relative;
   z-index: 1;
 }
-@keyframes xrayBreath {
-  from { transform: translateY(-9px) scale(.995); }
-  to   { transform: translateY(10px) scale(1.008); }
-}
+.projects, .resume-section { background: transparent !important; }
+
 @media (max-width: 800px) {
   .xray-gear {
-    width: 118vw;
-    top: 18vh;
-    right: -38vw;
-    opacity: .065;
+    width: 92vw;
+    right: -5vw;
+    opacity: .06;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .xray-gear svg { animation: none; }
+  .xray-gear { translate: none; }
 }
 
-/* Public total-views counter */
+/* Public total-views counter: hidden until a real GoatCounter site code is configured. */
 .visitor-counter {
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
@@ -583,14 +573,6 @@ main, footer {
 }
 .visitor-counter .counter-label { color: var(--gold); }
 #visitor-count { display: inline-flex; align-items: center; min-height: 24px; }
-#visitor-count div {
-  border: 1px solid rgba(253,185,39,.45) !important;
-  border-radius: 20px !important;
-  background: rgba(255,255,255,.07) !important;
-  color: var(--cream) !important;
-  padding: 2px 10px !important;
-  font: inherit !important;
-}
 
 </style>
 </head>
@@ -1059,35 +1041,36 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeLightbox();
 });
 
-// GoatCounter analytics + public total page-view counter.
-// Replace YOURCODE with the site code created at goatcounter.com.
+// GoatCounter public counter.
+// Add your own GoatCounter site code below after creating the free account.
+// Until then, the counter stays hidden instead of showing a broken Error 400 box.
 (function initVisitorCounter() {
-  const endpoint = "https://YOURCODE.goatcounter.com/count";
+  const GOATCOUNTER_CODE = "";
+  const counter = document.querySelector(".visitor-counter");
+  if (!GOATCOUNTER_CODE || !counter) return;
+
+  counter.style.display = "flex";
+  const endpoint = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
   const script = document.createElement("script");
   script.async = true;
   script.src = "https://gc.zgo.at/count.js";
   script.dataset.goatcounter = endpoint;
   document.head.appendChild(script);
 
-  // The visitor-count display requires “Allow adding visitor counts on your website”
-  // to be enabled in the GoatCounter site settings.
   let attempts = 0;
   const waitForGoatCounter = window.setInterval(() => {
     attempts += 1;
     if (window.goatcounter && window.goatcounter.visit_count) {
       window.clearInterval(waitForGoatCounter);
-      const target = document.getElementById("visitor-count");
-      if (target) target.textContent = "";
       window.goatcounter.visit_count({
         append: "#visitor-count",
         path: "TOTAL",
-        style: "div { border: 0; background: transparent; color: inherit; padding: 0; font: inherit; }",
         no_branding: true
       });
     } else if (attempts > 80) {
       window.clearInterval(waitForGoatCounter);
       const target = document.getElementById("visitor-count");
-      if (target) target.textContent = "—";
+      if (target) target.textContent = "Unavailable";
     }
   }, 150);
 })();
@@ -1167,8 +1150,8 @@ document.addEventListener("keydown", event => {
   function updateFromScroll() {
     const y = window.scrollY || 0;
     // Very restrained motion: the gear drifts down and rotates slowly as the page scrolls.
-    gear.style.transform = `translate3d(0, ${Math.min(y * 0.105, 150)}px, 0)`;
-    rotor.setAttribute("transform", `rotate(${(y * 0.022).toFixed(2)} 400 400)`);
+    gear.style.translate = `0 ${Math.min(y * 0.035, 70)}px`;
+    rotor.setAttribute("transform", `rotate(${(y * 0.008).toFixed(2)} 400 400)`);
     ticking = false;
   }
   window.addEventListener("scroll", () => {
